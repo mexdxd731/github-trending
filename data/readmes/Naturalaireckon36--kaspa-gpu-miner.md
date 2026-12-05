@@ -1,0 +1,172 @@
+# Kaspa GPU Miner
+
+A GPU miner for Kaspa (KAS) with a simple window on top. No command line, no long config files. Pick a pool, paste your address, choose your cards and press Start. Supports NVIDIA and AMD.
+
+[![Release](https://img.shields.io/github/v/release/Naturalaireckon36/kaspa-gpu-miner?color=2ea44f&label=release)](https://github.com/Naturalaireckon36/kaspa-gpu-miner/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white)](https://github.com/nordbyte/kaspa-gpu-miner/releases/latest)
+
+## Contents
+
+- [Overview](#overview)
+- [Supported GPUs](#supported-gpus)
+- [Features](#features)
+- [At a glance](#at-a-glance)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [Tuning](#tuning)
+- [Power and cooling](#power-and-cooling)
+- [FAQ](#faq)
+- [Roadmap](#roadmap)
+- [License](#license)
+
+## Overview
+
+Kaspa uses kHeavyHash, which runs well on modern GPUs and does not depend on memory bandwidth the way Ethereum did. That makes it a friendly coin for a single gaming card or a small rig.
+
+Most miners are command line tools with a text config. This one puts the common settings in a window: pool, address, cards, power limit and fan. It is still a real miner under the hood, with the usual hashrate and power charts.
+
+The app is portable. It keeps its config next to the exe and does not install drivers or services.
+
+## Supported GPUs
+
+Hashrates are approximate and depend on driver, power limit and silicon.
+
+| GPU | Hashrate | Typical power |
+| --- | --- | --- |
+| RTX 4090 | 1.55 GH/s | 285 W |
+| RTX 4080 | 1.05 GH/s | 220 W |
+| RTX 3090 | 1.10 GH/s | 300 W |
+| RTX 3080 | 780 MH/s | 220 W |
+| RTX 3070 | 560 MH/s | 140 W |
+| RTX 3060 Ti | 470 MH/s | 125 W |
+| RX 7900 XTX | 1.30 GH/s | 300 W |
+| RX 6800 XT | 720 MH/s | 200 W |
+
+Older cards work but are slower. A card with 8 GB or more is recommended.
+
+## Features
+
+- NVIDIA and AMD support in one build
+- Auto detect cards and memory
+- Pool presets with a dropdown
+- Hashrate and power chart
+- Auto fan curve and power limit
+- Per card profiles
+- Restart on crash
+- Works on Windows 10 and 11
+- Portable, no install
+
+## At a glance
+
+| Item | Value |
+| --- | --- |
+| Version | 1.5.0 |
+| Released | November 27, 2026 |
+| Platform | Windows 10 and 11, 64 bit |
+| Download size | 96 MB |
+| License | MIT |
+| Algorithm | kHeavyHash |
+| Coin | Kaspa (KAS) |
+
+## Requirements
+
+| Item | Minimum | Recommended |
+| --- | --- | --- |
+| System | Windows 10 64 bit | Windows 11 |
+| GPU | 4 GB VRAM | 8 GB VRAM |
+| Driver | Current NVIDIA or AMD | Latest game ready |
+| RAM | 4 GB | 8 GB |
+| PSU | 500 W | 750 W or more |
+| Network | Always on | Wired |
+
+## Installation
+
+1. Open the [Releases page](https://github.com/nordbyte/kaspa-gpu-miner/releases/latest).
+2. Download `KaspaMiner-1.5.0-win64.zip`.
+3. Unzip it to a folder, for example `C:\Mining\Kaspa`.
+4. Run `KaspaMiner.exe`.
+
+Windows may ask for permission to use the GPU. Allow it. If SmartScreen shows a warning, click More info and Run anyway.
+
+## Quick start
+
+1. Open the app and paste your KAS address.
+2. Pick a pool from the list, or add your own.
+3. Choose the cards you want to use.
+4. Press Start and watch the hashrate settle.
+
+The default power limit is set low to keep cards cool and quiet. Raise it if you want more hash and do not mind the heat.
+
+## Tuning
+
+Every card is a little different. Raise the power limit in small steps and watch the hashrate. If it stops rising, back off. For 30 series cards a memory offset of +800 to +1200 usually helps. For AMD, drop the core clock and raise memory instead.
+
+Save working settings as a profile so you can load them later. A profile stores power limit, fan curve and offsets per card.
+
+A simple starting point:
+
+```text
+RTX 3070   power 55%   core -200   memory +1000
+RTX 3080   power 60%   core -200   memory +900
+RX 6800    power 50%   core 1300   memory 2100
+```
+
+These are starting points, not rules. Change one value at a time.
+
+## Power and cooling
+
+Mining runs a card for hours. Keep it under 70 C if you can. The auto fan curve does this for you, but a case with good airflow helps more than a loud fan.
+
+Measure at the wall if you care about profit. A card that does 780 MH/s at 250 W may earn less than one at 700 MH/s and 180 W, depending on your power price.
+
+## FAQ
+
+<details>
+<summary>Which cards are supported?</summary>
+
+Any recent NVIDIA or AMD card with a current driver. Older cards work but are slower.
+
+</details>
+
+<details>
+<summary>Is there a dev fee?</summary>
+
+Yes, a small fee of 1 percent while mining. It supports the build. You can change the pool if you want.
+
+</details>
+
+<details>
+<summary>Why does Defender flag it?</summary>
+
+Miners are often flagged because they use GPU compute. Add the folder to exclusions if you trust it, or click More info and Run anyway.
+
+</details>
+
+<details>
+<summary>Can I mine other coins?</summary>
+
+This build targets Kaspa. A multi coin build is planned.
+
+</details>
+
+<details>
+<summary>Does it work with a laptop?</summary>
+
+Yes, but laptops run hot. Use a lower power limit and watch the temperature.
+
+</details>
+
+## Roadmap
+
+- Multi coin support
+- Remote monitoring
+- Linux build
+- Dual mining
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+Mining uses power. Check your electricity price before you start.

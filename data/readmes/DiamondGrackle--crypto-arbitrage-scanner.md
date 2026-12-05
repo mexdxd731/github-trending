@@ -1,0 +1,162 @@
+# Crypto Arbitrage Scanner
+
+A desktop scanner that watches the same coin on several exchanges and shows where the price is higher or lower. The spread is calculated after taker fees, so the number on screen is close to what you can actually take. Built for Windows.
+
+[![Release](https://img.shields.io/github/v/release/DiamondGrackle/crypto-arbitrage-scanner?color=2ea44f&label=release)](https://github.com/DiamondGrackle/crypto-arbitrage-scanner/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white)](https://github.com/nordbyte/crypto-arbitrage-scanner/releases/latest)
+
+## Contents
+
+- [Overview](#overview)
+- [Exchanges](#exchanges)
+- [Features](#features)
+- [How the spread is calculated](#how-the-spread-is-calculated)
+- [At a glance](#at-a-glance)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Using the scanner](#using-the-scanner)
+- [A real example](#a-real-example)
+- [FAQ](#faq)
+- [Roadmap](#roadmap)
+- [License](#license)
+
+## Overview
+
+Arbitrage sounds simple: buy low on one exchange, sell high on another. In practice the gap you see is eaten by fees, withdrawal time and slippage. A scanner that ignores fees will show gaps all day and none of them will be real.
+
+This app shows the net spread after taker fees and lets you filter by volume, so the list stays short and useful. It scans spot pairs across four exchanges, refreshes every two seconds and warns you when a gap crosses your threshold.
+
+No account is needed to scan. Add API keys only if you want the app to prefill orders on both sides.
+
+## Exchanges
+
+| Exchange | Maker fee | Taker fee | Notes |
+| --- | --- | --- | --- |
+| Binance | 0.10% | 0.10% | Best liquidity on major pairs |
+| Bybit | 0.10% | 0.10% | Strong on derivatives and spot |
+| KuCoin | 0.10% | 0.10% | Many small caps |
+| Gate | 0.15% | 0.20% | Wide altcoin list |
+
+Fees change with VIP level. The app reads public fee tiers and lets you override them in Settings.
+
+## Features
+
+- Live scan across all spot pairs on four exchanges
+- Net spread after taker fees
+- Minimum 24h volume filter
+- Depth preview on click
+- Sort by net spread, volume or pair name
+- Beep and popup when a gap crosses your threshold
+- Save filter presets
+- Portable build, no install
+
+## How the spread is calculated
+
+The app takes the best bid on exchange A and the best ask on exchange B, then subtracts both taker fees.
+
+```text
+net = (bidA - askB) / askB * 100 - feeA - feeB
+```
+
+If `net` is positive, a buy on B and a sell on A leaves a profit before withdrawal cost. The app also shows the depth at that price, because a gap that only covers 50 USDT is not worth the clicks.
+
+A small note on transfers: you do not have to move coins if you keep a balance on both exchanges. Prefunding both sides is the usual way to avoid withdrawal time.
+
+## At a glance
+
+| Item | Value |
+| --- | --- |
+| Version | 0.9.7 |
+| Released | November 19, 2026 |
+| Platform | Windows 10 and 11, 64 bit |
+| Download size | 41 MB |
+| License | MIT |
+| Exchanges | Binance, Bybit, KuCoin, Gate |
+| Refresh | Every 2 seconds |
+
+## Requirements
+
+| Item | Minimum | Recommended |
+| --- | --- | --- |
+| System | Windows 10 64 bit | Windows 11 |
+| RAM | 2 GB | 4 GB |
+| Disk | 100 MB free | 500 MB free |
+| Network | Stable | Wired |
+| Account | None to scan | Optional, for prefilled orders |
+
+## Installation
+
+1. Open the [Releases page](https://github.com/nordbyte/crypto-arbitrage-scanner/releases/latest).
+2. Download `ArbScanner-0.9.7-win64.zip`.
+3. Unzip it anywhere, for example `C:\Tools\ArbScanner`.
+4. Run `ArbScanner.exe`.
+
+The app is portable. Settings are saved in a `config` folder next to the exe.
+
+## Using the scanner
+
+1. Open the app. It connects to public endpoints and starts scanning.
+2. Set a minimum net spread, for example 0.4 percent.
+3. Set a minimum 24h volume, for example 500,000 USDT.
+4. Pick the exchanges you actually use.
+5. Click a row to see both order books.
+6. Save the filter as a preset if you like it.
+
+The status bar shows how many pairs are being watched and how many passed the filter.
+
+## A real example
+
+Say ETH is 3,410.00 bid on Binance and 3,398.00 ask on Gate. The raw gap is 0.35 percent. Taker fees add 0.10 percent and 0.20 percent, so the net is about 0.05 percent. That is thin.
+
+Now say a smaller coin shows a 1.2 percent gap with 0.30 percent total fees. Net is 0.9 percent. If depth covers your size, that is a real trade. This is why the fee column matters more than the headline gap.
+
+## FAQ
+
+<details>
+<summary>Do I need an account?</summary>
+
+No. Scanning works with public data. Keys are only for prefilled orders.
+
+</details>
+
+<details>
+<summary>Why does a gap disappear when I click it?</summary>
+
+Prices move fast. A gap that is not covered by depth can vanish in seconds.
+
+</details>
+
+<details>
+<summary>Can I trade both legs from the app?</summary>
+
+You can prefill orders on both sides. You still confirm each one on the exchange.
+
+</details>
+
+<details>
+<summary>Does it handle futures?</summary>
+
+This version is spot only. Futures is on the roadmap.
+
+</details>
+
+<details>
+<summary>Why is the exe flagged by antivirus?</summary>
+
+Downloaders and market tools are sometimes flagged by reputation. The build is signed. If Windows warns, click More info and Run anyway.
+
+</details>
+
+## Roadmap
+
+- Futures and perpetual spreads
+- Triangular arbitrage inside one exchange
+- Telegram alerts
+- More exchanges, including MEXC and Bitget
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+A gap on screen is not free money. Check depth and withdrawal status before you trade both legs.

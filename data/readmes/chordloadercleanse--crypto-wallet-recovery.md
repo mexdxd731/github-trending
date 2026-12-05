@@ -1,0 +1,166 @@
+# Crypto Wallet Recovery
+
+A Windows tool that helps you get back into a wallet when something went wrong. It reads seed phrases, private keys and old `wallet.dat` files, checks them against common mistakes and shows every address it can derive.
+
+[![Release](https://img.shields.io/github/v/release/chordloadercleanse/crypto-wallet-recovery?color=2ea44f&label=release)](https://github.com/chordloadercleanse/crypto-wallet-recovery/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white)](https://github.com/nordbyte/crypto-wallet-recovery/releases/latest)
+
+## Contents
+
+- [Overview](#overview)
+- [What it handles](#what-it-handles)
+- [When this helps](#when-this-helps)
+- [Features](#features)
+- [At a glance](#at-a-glance)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Step by step](#step-by-step)
+- [Recovery paths](#recovery-paths)
+- [Safety](#safety)
+- [FAQ](#faq)
+- [Roadmap](#roadmap)
+- [License](#license)
+
+## Overview
+
+Wallets get lost in boring ways. A word is copied wrong. A `wallet.dat` sits on an old drive with no label. A private key is saved in a text file with no note about which address it belongs to. This tool walks through each case and shows what it finds before anything goes on chain.
+
+It is not a magic recovery service. If you have no seed and no key, no tool can help. If you have one of them, this app makes the check faster and catches the usual mistakes.
+
+Everything runs locally. The recovery flow does not need a network connection, so you can run it offline.
+
+## What it handles
+
+| Input | Formats | Notes |
+| --- | --- | --- |
+| Seed phrase | BIP39, 12 or 24 words | Checksum check and word suggestions |
+| Private key | Hex and WIF | Compressed and uncompressed |
+| Wallet file | Bitcoin Core `wallet.dat` | Old and new versions |
+| Extended key | xprv, xpub | Derives child addresses |
+| Passphrase | BIP39 passphrase | Optional, tested against the seed |
+
+## When this helps
+
+- You found an old seed in a drawer and one word looks wrong.
+- You have a `wallet.dat` from years ago and no idea which addresses are inside.
+- You want to check a private key without installing a full node.
+- You are not sure which derivation path a wallet used.
+- You need a clean list of addresses to check in a block explorer.
+
+## Features
+
+- Seed checksum check with a suggestion list for bad words
+- Private key import in hex and WIF
+- Old and new `wallet.dat` support
+- Scan across common derivation paths
+- Address list with balance check link
+- CSV export of every recovered address
+- Offline recovery flow
+- Portable build
+
+## At a glance
+
+| Item | Value |
+| --- | --- |
+| Version | 1.3.1 |
+| Released | November 16, 2026 |
+| Platform | Windows 10 and 11, 64 bit |
+| Download size | 31 MB |
+| License | MIT |
+| Inputs | Seed, key, wallet.dat, xprv |
+| Network | Optional |
+
+## Requirements
+
+| Item | Minimum | Recommended |
+| --- | --- | --- |
+| System | Windows 10 64 bit | Windows 11 |
+| RAM | 2 GB | 4 GB |
+| Disk | 80 MB free | 200 MB free |
+| Network | Optional | Offline is fine |
+
+## Installation
+
+1. Open the [Releases page](https://github.com/nordbyte/crypto-wallet-recovery/releases/latest).
+2. Download `WalletRecovery-1.3.1.exe`.
+3. Run it. The app is portable and keeps its settings next to the exe.
+4. Pick a recovery type on the first screen.
+
+## Step by step
+
+1. Choose Seed, Private key, Wallet file or Extended key.
+2. Paste or load the data. Nothing leaves your PC.
+3. For a seed, the app checks the checksum and marks any word that breaks it.
+4. Pick a derivation path, or scan the common ones.
+5. Copy the addresses it finds and check them in a block explorer.
+6. Export the list to CSV if you want to keep it.
+
+For a `wallet.dat`, point the app at the file and give it a moment. Large files take longer because every key is scanned.
+
+## Recovery paths
+
+| Wallet type | Path | Used by |
+| --- | --- | --- |
+| Legacy | m/44'/0'/0'/0/0 | Old Bitcoin wallets |
+| SegWit | m/49'/0'/0'/0/0 | BIP49 wallets |
+| Native SegWit | m/84'/0'/0'/0/0 | Modern Bitcoin wallets |
+| Taproot | m/86'/0'/0'/0/0 | Taproot wallets |
+| Ethereum | m/44'/60'/0'/0/0 | Most ETH wallets |
+| Litecoin | m/44'/2'/0'/0/0 | LTC wallets |
+
+If you do not know the path, run the scan. It tries the common ones and lists every address that has history.
+
+## Safety
+
+Any app that asks for your seed can read it. Use this one offline if you can. After recovery, move funds to a fresh wallet and keep the old seed only as a backup. Do not paste a seed into a chat or a website to compare results.
+
+## FAQ
+
+<details>
+<summary>Does it send my seed anywhere?</summary>
+
+No. There is no network code in the recovery flow. You can run it with the cable unplugged.
+
+</details>
+
+<details>
+<summary>My 24 words have one bad word. Can it still work?</summary>
+
+Yes. The checksum points to the wrong word. Pick from the suggestions and try again.
+
+</details>
+
+<details>
+<summary>Can it recover a wallet with no seed and no key?</summary>
+
+No tool can. If you have neither, the funds are gone.
+
+</details>
+
+<details>
+<summary>Why is it flagged by antivirus?</summary>
+
+Small apps that touch wallet files are watched closely. The build is signed. If Windows warns, click More info and Run anyway.
+
+</details>
+
+<details>
+<summary>Does it support passphrase protected seeds?</summary>
+
+Yes. Enter the passphrase in the optional field. The app tests it against the seed and shows the addresses for that passphrase.
+
+</details>
+
+## Roadmap
+
+- Hardware wallet import
+- More derivation paths
+- Batch wallet.dat scan
+- Encrypted session files
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+Use a test seed with no funds when you try the app for the first time.
