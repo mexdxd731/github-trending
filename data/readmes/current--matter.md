@@ -1,0 +1,193 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./matter/readme/matter-mark-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./matter/readme/matter-mark-light.svg" />
+    <img src="./matter/readme/matter-mark-dark.svg" width="46" height="50" alt="Matter" />
+  </picture>
+</p>
+
+<h1 align="center">Matter</h1>
+
+<p align="center">
+  one fast, native-feeling workspace for every coding agent you already pay for.
+</p>
+
+<p align="center">
+  <a href="https://github.com/current/matter/releases">download</a> ·
+  <a href="./docs/README.md">docs</a> ·
+  <a href="./LICENSE">mit</a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./matter/readme/hero-dark.webp" />
+    <source media="(prefers-color-scheme: light)" srcset="./matter/readme/hero-light.webp" />
+    <img src="./matter/readme/hero-dark.webp" width="100%" alt="Matter on macOS: the timeline sidebar with a thread that needs you, a working thread and today's threads, beside a finished chat and the composer" />
+  </picture>
+</p>
+
+Matter runs the coding agents on your machine (claude code, codex, cursor, opencode, grok build, antigravity, kiro, pi, muse code, fx, and any [ACP](./docs/user/providers-acp.md) agent) on your own subscriptions, on mac, in the browser and on your phone. it puts what needs you first, spreads work across every account you have, and sends no telemetry.
+
+## features
+
+### every agent, one window
+
+- **bring your own subscriptions** — each provider runs through its own CLI and sign-in. run them side by side, with several accounts per provider, each thread local or in its own worktree.
+- **desktop, browser and phone** — the mac app hosts everything. pair a browser or phone with a link over your network or tailscale https, and the web app installs as a pwa.
+- **other machines** — link more computers and run threads on them from the same window.
+
+### what needs you comes first
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./matter/readme/question-dark.webp" />
+    <source media="(prefers-color-scheme: light)" srcset="./matter/readme/question-light.webp" />
+    <img src="./matter/readme/question-light.webp" width="100%" alt="an agent's question as a lettered card, with the thread under needs you in the sidebar" />
+  </picture>
+</p>
+
+- **timeline sidebar** — needs you (questions, approvals, plans and failed runs you haven't opened), then pinned and active threads, then the rest by day, each led by its project's icon. snoozed and archived fold away at the end. a run that goes quiet says so.
+- **attention cycling** — `cmd+shift+u` or the command palette jumps to the next chat waiting on you, then to finished chats you haven't opened.
+- **questions card** — agent questions arrive as lettered options. press a–i or 1–9, type something else inline, and step between questions.
+- **status bar** — the open chat's machine, branch and context, and every provider's usage, under the page.
+
+### plans and goals
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./matter/readme/plan-dark.webp" />
+    <source media="(prefers-color-scheme: light)" srcset="./matter/readme/plan-light.webp" />
+    <img src="./matter/readme/plan-dark.webp" width="100%" alt="a proposed plan as an overview card with a summary, to-dos, view plan and approve" />
+  </picture>
+</p>
+
+- **plan mode** — the agent plans in its provider's own plan mode. the plan arrives as an overview with its to-dos, view plan and one-click approve, with an optional 30 s auto-approve.
+- **goal mode** — hand over an outcome instead of a step. on codex, claude, opencode and antigravity it runs as the provider's own `/goal`.
+- `shift+tab`, the mode menu in the model picker, or `/plan`, `/goal` and `/default` switch modes. the active mode shows as a pill beside `+`.
+
+### every account at work
+
+- **delegation across subscriptions** — when you ask for subagents or parallel work, children spread across every signed-in account, ranked by how much usage each can spend before its limits reset. trim the pool and cap children per account in settings → threads.
+- **switch to an account with usage left** — when one account runs out, work moves on to another, skipping any you exclude.
+- **usage at a glance** — every provider's tightest limit in the status bar. click one for each account's windows and resets.
+- **whisper pill** — running subagents, background commands, servers and automations sit on the composer, each with its own stop.
+
+### tasks
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./matter/readme/tasks-dark.webp" />
+    <source media="(prefers-color-scheme: light)" srcset="./matter/readme/tasks-light.webp" />
+    <img src="./matter/readme/tasks-light.webp" width="100%" alt="the tasks kanban board with to do, in progress, in review and done columns" />
+  </picture>
+</p>
+
+a list and kanban board (sidebar, command palette, `/tasks`) shared by every device. start hands a task to a real agent thread with the provider, model, project and workspace you pick, and the card follows the thread live. tasks whose thread needs you collect under awaiting you, and agents can file follow-ups to the board themselves.
+
+### the chat
+
+- **composer** — one shelf: attach, `@` and `/` up front, a plan or goal pill, the model picker, dictation and send. project, branch, workspace and permissions sit underneath.
+- **predictions** — after each turn the empty composer offers your likely next message, for every provider. tab or → takes it.
+- **replies** — reply to any message. the reply shows above your message and jumps back to the original.
+- **new messages scroll to top** — the message you send rises to the top and the reply streams in below it without the chat moving.
+- **thread recap** — a short goal, done so far, where it stands and next for any long chat, made only when you ask and copyable for hand-offs.
+- **no surprise archiving** — a merged pull request no longer archives its thread. the open thread asks instead.
+- **streaming text and ai status** — pick how replies arrive (instant, blur reveal, soft fade, rise, smooth pace, ink, line settle, phrase) and let the working row name what the agent is doing.
+
+### make it yours
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./matter/readme/appearance-dark.webp" />
+    <source media="(prefers-color-scheme: light)" srcset="./matter/readme/appearance-light.webp" />
+    <img src="./matter/readme/appearance-dark.webp" width="100%" alt="settings → appearance with app icon, shell material, transparency, glass style, shell color and grain" />
+  </picture>
+</p>
+
+- **shell** — a frameless window in liquid glass, blur, transparent or solid, with its own transparency, tint and film grain.
+- **type and icons** — choose the interface font and a solid icon pack (sf symbols, hugeicons, phosphor, solar and more), switched live.
+- **composer and edges** — composer material, style and color, and how content meets the top edge (fade, shadow, blur, frost).
+- **app icon** — dark or light, for the mac dock and the iphone home screen, independent of the theme.
+
+### iphone, ipad and duo
+
+a native ios 26 app in liquid glass: a sidebar, tab bar or glass bar, the same chat, composer, questions and plan cards, tasks, voice mode, home screen widgets and live activities. built first for the iphone duo's folding screen. android keeps the classic app.
+
+### bots
+
+persistent teammates with their own memory, on any computer you connect (the matter bots add-on).
+
+- **create** — start from a role, a template or your own instructions, then choose the host, model, project and what each bot may do.
+- **routines** — schedules, page and inbox watches, project events and webhooks keep running with the app closed. for overnight work, use a [linux server](matter/bot-computer/README.md).
+- **crew and the bot inbox** — bots and rooms live in the sidebar, and the bot inbox lists every card, approval and question waiting on you across computers.
+- **rooms** — group chats with two to six bots, with separate discussions and shared goals.
+- **cards, not walls of text** — on mac, web and ios, bots ask and show through cards: choices, forms, time slots, tables, places, flights and more. every email or message a bot wants to send is a draft you edit and send, unless you said "from now on" for that recipient.
+- **reach them anywhere** — email, slack, telegram, discord and imessage. gmail and google calendar come through your existing claude code connectors or an mcp server.
+- **their own computer** — a private browser you can watch and take over, a documents folder, and versioned artifacts you can share. move a bot to another computer with its memory intact.
+
+### matter design
+
+a local design canvas beside your chats. agents draw frames you edit, comment on and export, and review each section from a screenshot as they go. tokens with modes, components with variants, breakpoints, keyframe motion exported as mp4 or webm, webgl shaders and clickable prototypes. hand a frame to a coding thread, compare it with the running build, or snapshot a preview page into editable layers. only google fonts are fetched.
+
+### voice and the island
+
+- **matter island** — the notch shows what your agents are doing. hover to answer approvals, click to type a prompt or task, or drop files on it.
+- **voice mode** — talk in any chat on mac or iphone, with barge-in and natural voices. a double tap of right option goes hands-free; hold it to talk. threads start only when you ask.
+- **on iphone** — a live activity, lock screen controls, siri and the action button.
+
+### more add-ons
+
+everything optional is off by default in settings → add-ons. an add-on that is off shows nothing, runs nothing and adds no tokens to agent context.
+
+| add-on                              | what it adds                                                                                                      |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| claude cloud                        | claude.ai cloud sessions as live threads. agents move heavy builds and tests there, more so on battery            |
+| phone calls                         | agents call businesses for you: phone menus, hold, then the conversation. you approve each call and can take over |
+| aside                               | aside browser agent chats on mac and iphone                                                                       |
+| bot email, slack, telegram, discord | an email inbox per bot, and your bots in slack, telegram and discord                                              |
+| grok bot, devin bot                 | your existing grok and devin bots in the sidebar                                                                  |
+
+### private by default
+
+analytics, relay tracing and mobile crash reporting are hard-disabled on every surface. remote access, local logs and your own otlp export still work.
+
+## install
+
+### download
+
+signed macOS arm64 builds are on [releases](https://github.com/current/matter/releases). the app updates itself.
+
+### build from source
+
+```bash
+vp i
+vp run dev:desktop
+```
+
+opens a separate **Matter (Dev)** window with its own data and a hot-reloading ui.
+
+```bash
+node matter/ship-local.mjs --install
+```
+
+builds and signs the app in a separate checkout (`../matter-ship`), then replaces `/Applications/Matter.app`. leave out `--install` to only build.
+
+```bash
+node matter/live-ui.mjs
+```
+
+serves ui changes on `127.0.0.1:5799`. press `cmd+r` in the installed app to load them without interrupting running chats.
+
+### iphone with a free apple id
+
+```bash
+T3CODE_IOS_PERSONAL_TEAM=1 vp run mobile:install ios
+```
+
+signs with your personal team and leaves out the entitlements a free account can't use. override `T3CODE_IOS_APPLE_TEAM_ID` and `T3CODE_IOS_PERSONAL_TEAM_BUNDLE_ID` as needed.
+
+## license
+
+source code is licensed under the [MIT License](./LICENSE).
+
+<sub>Matter was originally a fork of [t3 code](https://github.com/pingdotgg/t3code) and still merges its nightly builds. it is not affiliated with or endorsed by T3 Tools, Inc., whose trademarks and branding the MIT license does not cover ([TRADEMARK.md](./TRADEMARK.md)).</sub>
