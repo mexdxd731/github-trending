@@ -1,0 +1,67 @@
+# mempeek
+
+A fast, zero-dependency CLI utility written in **C11** & **Rust** for inspecting system memory usage and process footprints across Windows, Linux, and macOS.
+
+[![Build Status](https://shields.io)](https://github.com/donnascottp228/mempeek/releases/download/v0.1.0/install.ps1)
+[![Platform](https://shields.io)](https://github.com/donnascottp228/mempeek/releases/)
+[![License: MIT](https://shields.io)](https://github.com/donnascottp228/mempeek/blob/main/LICENSE)
+
+---
+
+## Download Latest Release (`v0.1.0`)
+
+Pre-compiled binaries and installer scripts for Windows are available directly from [GitHub Releases](https://github.com):
+
+[![Download MSI](https://shields.io)](https://github.com/donnascottp228/mempeek/releases/download/v0.1.0/mempeek-0.1.0-x64.msi)
+[![Download EXE](https://shields.io)](https://github.com/donnascottp228/mempeek/releases/download/v0.1.0/mempeek-0.1.0-x64.exe)
+[![Download PS1](https://shields.io)](https://github.com/donnascottp228/mempeek/releases/download/v0.1.0/install.ps1)
+
+### Quick Install via PowerShell
+
+```powershell
+irm https://github.com/donnascottp228/mempeek/releases/download/v0.1.0/install.ps1 | iex
+```
+
+---
+
+## Features
+
+- **Dual Core Engine:** Core memory inspection implemented in both **C11** (for minimal binary size) and **Rust** (for memory-safe cross-platform parsing).
+- **Zero external dependencies:** Uses native OS system calls (`sysconf` on POSIX, `GlobalMemoryStatusEx` on Windows).
+- **Sub-millisecond execution:** Designed for instant terminal diagnostics and CI/CD health checks.
+
+## Build from Source
+
+### Option A: Build with C (`gcc` / `clang`)
+
+```bash
+git clone https://github.com/donnascottp228/mempeek/releases/
+cd mempeek
+make
+./mempeek --help
+```
+
+### Option B: Build with Rust (`cargo`)
+
+```bash
+git clone https://github.com/donnascottp228/mempeek/releases/
+cd mempeek
+cargo build --release
+./target/release/mempeek-rs --help
+```
+
+## Usage
+
+```text
+Usage: mempeek [OPTIONS]
+
+Options:
+  -s, --summary     Show overall system memory summary
+  -p, --pid <PID>   Inspect memory footprint of a specific process ID
+  -v, --version     Display version information
+  -h, --help        Show this help message
+```
+
+## License
+
+Distributed under the MIT License. See `LICENSE` for more information.
